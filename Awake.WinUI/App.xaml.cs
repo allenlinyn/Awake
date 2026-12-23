@@ -4,13 +4,8 @@ namespace Awake.Modern;
 
 public partial class App : Application
 {
-#if DEBUG
-    private const string InstanceName = @"Local\Awake.Modern.Debug.Instance";
-    private const string ActivationName = @"Local\Awake.Modern.Debug.Activate";
-#else
     private const string InstanceName = @"Local\Awake.Modern.Instance";
     private const string ActivationName = @"Local\Awake.Modern.Activate";
-#endif
     private MainWindow? window;
     private Mutex? instance;
     private EventWaitHandle? activation;
@@ -18,24 +13,30 @@ public partial class App : Application
     public App() => InitializeComponent();
     protected override void OnLaunched(LaunchActivatedEventArgs args)
     {
-        instance = new Mutex(true, InstanceName, out bool created);
-        if (!created)
+        // Create the activation event first so a simultaneous launch can signal it
+        // even while the first window is still being initialized.
+        activation = new EventWaitHandle(false, EventResetMode.AutoReset, ActivationName);
+        instance = new Mutex(false, InstanceName);
+        bool ownsInstance;
+        try
         {
-            for (int i = 0; i < 20; i++)
-            {
-                try
-                {
-                    using var existing = EventWaitHandle.OpenExisting(ActivationName);
-                    existing.Set();
-                    break;
-                }
-                catch (WaitHandleCannotBeOpenedException) { Thread.Sleep(50); }
-            }
+            ownsInstance = instance.WaitOne(0);
+        }
+        catch (AbandonedMutexException)
+        {
+            // The previous process ended without releasing the mutex.
+            ownsInstance = true;
+        }
+        if (!ownsInstance)
+        {
+            activation.Set();
+            activation.Dispose();
+            activation = null;
             instance.Dispose();
+            instance = null;
             Exit();
             return;
         }
-        activation = new EventWaitHandle(false, EventResetMode.AutoReset, ActivationName);
         window = new MainWindow();
         window.Activate();
         activationWait = ThreadPool.RegisterWaitForSingleObject(activation, (_, _) =>
