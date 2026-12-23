@@ -2,7 +2,7 @@
 
 Windows 桌面保活工具。通过 WinUI 3 设置窗口和系统托盘快捷菜单控制电脑的空闲睡眠与屏幕常亮请求。
 
-[下载 1.0.1](https://github.com/allenlinyn/Awake/releases/tag/v1.0.1) · [English](#english)
+[下载 1.0.2](https://github.com/allenlinyn/Awake/releases/tag/v1.0.2) · [English](#english)
 
 ![Awake 设置界面，简体中文、亚克力背景、深色主题](docs/awake-zh-cn-acrylic-dark.png)
 
@@ -10,8 +10,8 @@ Windows 桌面保活工具。通过 WinUI 3 设置窗口和系统托盘快捷菜
 
 | 版本 | 下载 | 使用条件 |
 | --- | --- | --- |
-| 完整便携版 | [Awake-Portable-win-x64.zip](https://github.com/allenlinyn/Awake/releases/download/v1.0.1/Awake-Portable-win-x64.zip) | 约 72 MB，包含运行时，无需安装 .NET 或 Windows App Runtime |
-| 轻量版 | [Awake-FrameworkDependent-win-x64.zip](https://github.com/allenlinyn/Awake/releases/download/v1.0.1/Awake-FrameworkDependent-win-x64.zip) | 约 9.5 MB，需要 .NET 9 Desktop Runtime x64 和 Windows App Runtime 2.7 x64 |
+| 完整便携版 | [Awake-Portable-win-x64.zip](https://github.com/allenlinyn/Awake/releases/download/v1.0.2/Awake-Portable-win-x64.zip) | 约 72 MB，包含运行时，无需安装 .NET 或 Windows App Runtime |
+| 轻量版 | [Awake-FrameworkDependent-win-x64.zip](https://github.com/allenlinyn/Awake/releases/download/v1.0.2/Awake-FrameworkDependent-win-x64.zip) | 约 9.5 MB，需要 .NET 9 Desktop Runtime x64 和 Windows App Runtime 2.7 x64 |
 
 适用于 Windows 10 2004 及以上版本的 x64 系统。解压整个文件夹，运行 `Awake.Modern.exe`。完整便携版需将 `Awake.Modern.pri` 保留在程序旁。首次启动可能需要等待运行时解压。
 
@@ -24,6 +24,7 @@ Windows 桌面保活工具。通过 WinUI 3 设置窗口和系统托盘快捷菜
 - WinUI 3 设置界面与托盘菜单，支持圆角、亚克力和键盘导航
 - Mica、Mica Alt、亚克力、纯色背景及浅色、深色、跟随系统主题
 - 简体中文、繁体中文、英文即时切换，支持高分屏
+- 托盘图标随模式变化。关闭为灰色划线，无限为蓝色，定时为青色时钟，指定时间为紫色日历
 
 启动时默认关闭保活。关闭窗口会将程序留在托盘，双击托盘图标可打开设置，右键可切换模式或退出。外观和语言设置保存在程序目录的 `Data` 中，目录不可写时回退到用户的 LocalAppData。
 
@@ -59,6 +60,6 @@ dotnet run --project .\Awake.Tests\Awake.Tests.csproj -c Release
 
 Awake is a Windows keep-awake utility with a WinUI 3 settings window and a tray menu. It supports indefinite, timed and scheduled sessions, optional display-on requests, three interface languages, and configurable background materials.
 
-Get either the [full portable edition](https://github.com/allenlinyn/Awake/releases/download/v1.0.1/Awake-Portable-win-x64.zip) or the [lightweight edition](https://github.com/allenlinyn/Awake/releases/download/v1.0.1/Awake-FrameworkDependent-win-x64.zip). The full edition includes its runtimes. The lightweight edition requires .NET 9 Desktop Runtime x64 and Windows App Runtime 2.7 x64.
+Get either the [full portable edition](https://github.com/allenlinyn/Awake/releases/download/v1.0.2/Awake-Portable-win-x64.zip) or the [lightweight edition](https://github.com/allenlinyn/Awake/releases/download/v1.0.2/Awake-FrameworkDependent-win-x64.zip). The full edition includes its runtimes. The lightweight edition requires .NET 9 Desktop Runtime x64 and Windows App Runtime 2.7 x64.
 
 Extract the entire folder and run `Awake.Modern.exe`. Closing the window leaves Awake in the system tray. Double-click the tray icon to reopen settings or right-click to change modes or exit. Awake prevents idle sleep through Windows power requests. Manual sleep and system power policies remain under Windows control.

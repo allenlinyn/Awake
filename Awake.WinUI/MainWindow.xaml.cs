@@ -373,7 +373,17 @@ public sealed partial class MainWindow : Window
             RemainingProgress.Value = Math.Clamp(left.TotalSeconds / total.TotalSeconds * 100, 0, 100);
     }
 
-    private void UpdateTray() => tray?.Update(session.IsActive, DisplayToggle.IsOn, Strings.Get(session.IsActive ? "Active" : "Inactive"));
+    private void UpdateTray()
+    {
+        string status = session.Mode switch
+        {
+            SessionMode.Indefinite => "IndefiniteStatus",
+            SessionMode.Timed => "TimedStatus",
+            SessionMode.Until => "UntilStatus",
+            _ => "Inactive"
+        };
+        tray?.Update(session.Mode, DisplayToggle.IsOn, Strings.Get(status));
+    }
 
     private void Tick()
     {

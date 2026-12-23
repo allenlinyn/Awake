@@ -1,4 +1,5 @@
 using Forms = System.Windows.Forms;
+using Awake.Core;
 using Awake.Modern.Services;
 
 namespace Awake.Modern;
@@ -29,7 +30,7 @@ internal sealed class TrayService : IDisposable
             _ = control.Handle;
             using var localIcons = new TrayIcons();
             icons = localIcons;
-            using var localTray = new Forms.NotifyIcon { Icon = localIcons.Off, Text = $"Awake · {Strings.Get("Inactive")}", Visible = true };
+            using var localTray = new Forms.NotifyIcon { Icon = localIcons.ForMode(SessionMode.Off), Text = $"Awake · {Strings.Get("Inactive")}", Visible = true };
             tray = localTray;
             tray.MouseDoubleClick += (_, e) => { if (e.Button == Forms.MouseButtons.Left) show(); };
             tray.MouseUp += (_, e) =>
@@ -47,7 +48,7 @@ internal sealed class TrayService : IDisposable
         catch (Exception ex) { ready.TrySetException(ex); }
     }
 
-    public void Update(bool active, bool keepDisplay, string description)
+    public void Update(SessionMode mode, bool keepDisplay, string description)
     {
         if (disposed || dispatcher is null) return;
         try
@@ -55,8 +56,8 @@ internal sealed class TrayService : IDisposable
             dispatcher.BeginInvoke(new Action(() =>
             {
                 if (tray is null || icons is null) return;
-                tray.Icon = active ? icons.Active : icons.Off;
-                tray.Text = $"Awake · {description}{(active && keepDisplay ? " · " + Strings.Get("DisplayOn") : "")}";
+                tray.Icon = icons.ForMode(mode);
+                tray.Text = $"Awake · {description}{(mode != SessionMode.Off && keepDisplay ? " · " + Strings.Get("DisplayOn") : "")}";
             }));
         }
         catch (InvalidOperationException) { }
