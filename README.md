@@ -4,6 +4,8 @@ Windows 桌面保活工具。通过 WinUI 3 设置窗口和系统托盘快捷菜
 
 [下载 1.0](https://github.com/linyinian/Awake/releases/tag/v1.0) · [English](#english)
 
+![Awake 设置界面，简体中文、亚克力背景、深色主题](docs/awake-zh-cn-acrylic-dark.png)
+
 ## 下载
 
 | 版本 | 下载 | 使用条件 |
