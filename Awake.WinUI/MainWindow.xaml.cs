@@ -1,4 +1,5 @@
 using Awake.Core;
+using Awake.Modern.Services;
 using Microsoft.UI.Dispatching;
 using Microsoft.UI.Composition.SystemBackdrops;
 using Microsoft.UI.Xaml;
@@ -13,14 +14,14 @@ namespace Awake.Modern;
 
 public sealed partial class MainWindow : Window
 {
-    private readonly Awake.PowerController power = new();
+    private readonly PowerController power = new();
     private readonly DispatcherQueueTimer timer;
     private TrayService? tray;
     private TrayMenuWindow? trayMenu;
     private AwakeSession session = AwakeSession.Off();
     private SessionMode draft = SessionMode.Off;
     private TimeSpan? initialRemaining;
-    private bool locked = Awake.SessionLock.IsLocked();
+    private bool locked = SessionLock.IsLocked();
     private bool initialized;
     private bool exiting;
     private bool cleaned;

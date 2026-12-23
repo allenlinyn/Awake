@@ -1,6 +1,6 @@
 using System.Runtime.InteropServices;
 
-namespace Awake;
+namespace Awake.Modern.Services;
 
 internal static class SessionLock
 {

@@ -2,7 +2,7 @@ using System.Collections.Concurrent;
 using System.Runtime.InteropServices;
 using Awake.Core;
 
-namespace Awake;
+namespace Awake.Modern.Services;
 
 // SetThreadExecutionState applies to the calling thread. All calls use this worker.
 internal sealed class PowerController : IDisposable

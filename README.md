@@ -46,7 +46,7 @@ dotnet run --project .\Awake.Tests\Awake.Tests.csproj -c Release
 
 - `Awake.WinUI` — WinUI 3 界面、托盘和设置
 - `Awake.Core` — 会话时间与电源标志
-- `Awake` — 旧版 WinForms 实现及共享电源控制代码
+- `Awake.WinUI/Services` — 电源请求、锁屏检测和托盘图标
 - `Awake.Tests` — 核心检查
 
 设计参考 [Microsoft PowerToys Awake](https://github.com/microsoft/PowerToys/tree/10bd9ffa7bd15a602fdb5b1ef90e24195178046b/src/modules/awake)。PowerToys 的 MIT 许可见 [licenses/PowerToys-MIT.txt](licenses/PowerToys-MIT.txt)。发布包附带所用运行时的相关许可和声明。

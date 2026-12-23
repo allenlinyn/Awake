@@ -1,4 +1,5 @@
 using Forms = System.Windows.Forms;
+using Awake.Modern.Services;
 
 namespace Awake.Modern;
 
@@ -9,7 +10,7 @@ internal sealed class TrayService : IDisposable
     private readonly TaskCompletionSource<Forms.Control> ready = new(TaskCreationOptions.RunContinuationsAsynchronously);
     private Forms.Control? dispatcher;
     private Forms.NotifyIcon? tray;
-    private Awake.TrayIcons? icons;
+    private TrayIcons? icons;
     private bool disposed;
 
     public TrayService(Action show, Action<int, int> showMenu)
@@ -26,7 +27,7 @@ internal sealed class TrayService : IDisposable
         {
             using var control = new Forms.Control();
             _ = control.Handle;
-            using var localIcons = new Awake.TrayIcons();
+            using var localIcons = new TrayIcons();
             icons = localIcons;
             using var localTray = new Forms.NotifyIcon { Icon = localIcons.Off, Text = $"Awake · {Strings.Get("Inactive")}", Visible = true };
             tray = localTray;

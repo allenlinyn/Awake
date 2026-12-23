@@ -29,9 +29,6 @@
     <PackageReference Include="Microsoft.WindowsAppSDK.WinUI" Version="2.7.2" />
     <PackageReference Include="Microsoft.WindowsAppSDK.Runtime" Version="2.7.2" Condition="'$(WindowsAppSDKSelfContained)' == 'false'" />
     <ProjectReference Include="../Awake.Core/Awake.Core.csproj" />
-    <Compile Include="../Awake/PowerController.cs" Link="PowerController.cs" />
-    <Compile Include="../Awake/SessionLock.cs" Link="SessionLock.cs" />
-    <Compile Include="../Awake/TrayIcons.cs" Link="TrayIcons.cs" />
   </ItemGroup>
   <!-- Unpackaged WinUI publish can omit the app's compiled XAML resources. -->
   <Target Name="IncludeWinUIResourcesInPublish" AfterTargets="ComputeFilesToPublish">
