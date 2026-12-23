@@ -1,0 +1,189 @@
+<Window
+    x:Class="Awake.Modern.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:Awake.Modern">
+    <Grid x:Name="Root" RequestedTheme="Default">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="48" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        <Grid x:Name="SolidBackground" Grid.RowSpan="2" Background="{ThemeResource ApplicationPageBackgroundThemeBrush}"
+              Visibility="Collapsed" IsHitTestVisible="False" />
+        <Grid x:Name="TitleBarDragRegion" Padding="18,0,150,0">
+            <StackPanel Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
+                <FontIcon Glyph="&#xE706;" FontSize="17" Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}" />
+                <TextBlock Text="Awake" Style="{StaticResource CaptionTextBlockStyle}" VerticalAlignment="Center" />
+            </StackPanel>
+        </Grid>
+        <ScrollViewer x:Name="ContentScroll" Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"
+                      HorizontalScrollMode="Disabled" HorizontalContentAlignment="Stretch" SizeChanged="ContentScroll_SizeChanged">
+            <Grid x:Name="ContentGrid" Width="400" HorizontalAlignment="Center" Margin="0,8,0,28" RowSpacing="18">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <StackPanel Spacing="3">
+                    <TextBlock local:Loc.Key="PowerTitle" Style="{StaticResource TitleLargeTextBlockStyle}" />
+                    <TextBlock local:Loc.Key="PowerDescription" Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" />
+                </StackPanel>
+                <Border Grid.Row="1" CornerRadius="12" Padding="20" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                        BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1">
+                    <Grid ColumnSpacing="16" RowSpacing="12">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <Border x:Name="StatusIconBackground" Width="48" Height="48" CornerRadius="12" Background="{ThemeResource SubtleFillColorSecondaryBrush}">
+                            <FontIcon x:Name="StatusIcon" Glyph="&#xE706;" FontSize="24" />
+                        </Border>
+                        <StackPanel Grid.Column="1" Spacing="3" VerticalAlignment="Center">
+                            <TextBlock local:Loc.Key="CurrentStatus" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                            <TextBlock x:Name="StatusTitle" local:Loc.Key="SystemPlan" Style="{StaticResource SubtitleTextBlockStyle}" />
+                            <TextBlock x:Name="StatusDetail" local:Loc.Key="OffStatus" Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" />
+                        </StackPanel>
+                        <Button x:Name="StopButton" Grid.Column="2" local:Loc.Key="Stop" VerticalAlignment="Center" Click="Stop_Click" Visibility="Collapsed" />
+                        <ProgressBar x:Name="RemainingProgress" Grid.Row="1" Grid.ColumnSpan="3" Minimum="0" Maximum="100" Visibility="Collapsed" />
+                    </Grid>
+                </Border>
+                <StackPanel Grid.Row="2" Spacing="10">
+                    <TextBlock local:Loc.Key="ModeTitle" Style="{StaticResource SubtitleTextBlockStyle}" />
+                    <Grid ColumnSpacing="10" RowSpacing="10">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+                        <ToggleButton x:Name="OffMode" Style="{StaticResource ModeButtonStyle}" Tag="Off" Click="Mode_Click">
+                            <StackPanel Orientation="Horizontal" Spacing="12">
+                                <FontIcon Glyph="&#xE7E8;" FontSize="20" />
+                                <StackPanel Spacing="2"><TextBlock local:Loc.Key="Off" FontWeight="SemiBold" /><TextBlock local:Loc.Key="UsePlan" Style="{StaticResource CaptionTextBlockStyle}" /></StackPanel>
+                            </StackPanel>
+                        </ToggleButton>
+                        <ToggleButton x:Name="IndefiniteMode" Grid.Column="1" Style="{StaticResource ModeButtonStyle}" Tag="Indefinite" Click="Mode_Click">
+                            <StackPanel Orientation="Horizontal" Spacing="12">
+                                <FontIcon Glyph="&#xE71B;" FontSize="20" />
+                                <StackPanel Spacing="2"><TextBlock local:Loc.Key="Indefinite" FontWeight="SemiBold" /><TextBlock local:Loc.Key="UntilStopped" Style="{StaticResource CaptionTextBlockStyle}" /></StackPanel>
+                            </StackPanel>
+                        </ToggleButton>
+                        <ToggleButton x:Name="TimedMode" Grid.Row="1" Style="{StaticResource ModeButtonStyle}" Tag="Timed" Click="Mode_Click">
+                            <StackPanel Orientation="Horizontal" Spacing="12">
+                                <FontIcon Glyph="&#xE916;" FontSize="20" />
+                                <StackPanel Spacing="2"><TextBlock local:Loc.Key="Timed" FontWeight="SemiBold" /><TextBlock local:Loc.Key="ByDuration" Style="{StaticResource CaptionTextBlockStyle}" /></StackPanel>
+                            </StackPanel>
+                        </ToggleButton>
+                        <ToggleButton x:Name="UntilMode" Grid.Row="1" Grid.Column="1" Style="{StaticResource ModeButtonStyle}" Tag="Until" Click="Mode_Click">
+                            <StackPanel Orientation="Horizontal" Spacing="12">
+                                <FontIcon Glyph="&#xE787;" FontSize="20" />
+                                <StackPanel Spacing="2"><TextBlock local:Loc.Key="Until" FontWeight="SemiBold" /><TextBlock local:Loc.Key="AtSelectedTime" Style="{StaticResource CaptionTextBlockStyle}" /></StackPanel>
+                            </StackPanel>
+                        </ToggleButton>
+                    </Grid>
+                    <Border x:Name="TimedOptions" Visibility="Collapsed" CornerRadius="8" Padding="14" Background="{ThemeResource SubtleFillColorSecondaryBrush}">
+                        <StackPanel Spacing="10">
+                            <TextBlock local:Loc.Key="MinutesLabel" />
+                            <NumberBox x:Name="MinutesBox" Value="60" Minimum="1" Maximum="10080" SmallChange="1" SpinButtonPlacementMode="Compact" Width="160" HorizontalAlignment="Left" />
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <Button local:Loc.Key="Minutes30" Tag="30" Click="Preset_Click" />
+                                <Button local:Loc.Key="Hour1" Tag="60" Click="Preset_Click" />
+                                <Button local:Loc.Key="Hours2" Tag="120" Click="Preset_Click" />
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+                    <Border x:Name="UntilOptions" Visibility="Collapsed" CornerRadius="8" Padding="14" Background="{ThemeResource SubtleFillColorSecondaryBrush}">
+                        <StackPanel Spacing="10">
+                            <TextBlock local:Loc.Key="EndDate" />
+                            <StackPanel Orientation="Horizontal" Spacing="10">
+                                <DatePicker x:Name="EndDate" />
+                                <TimePicker x:Name="EndTime" />
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+                <Border Grid.Row="3" CornerRadius="12" Padding="16" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                        BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1">
+                    <Grid ColumnSpacing="12">
+                        <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                        <StackPanel Spacing="3" VerticalAlignment="Center">
+                            <TextBlock local:Loc.Key="Display" FontWeight="SemiBold" />
+                            <TextBlock local:Loc.Key="DisplayDescription" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" />
+                        </StackPanel>
+                        <ToggleSwitch x:Name="DisplayToggle" Grid.Column="1" MinWidth="0" OnContent="" OffContent="" Toggled="Display_Toggled" />
+                    </Grid>
+                </Border>
+                <StackPanel Grid.Row="4" Spacing="10">
+                    <TextBlock local:Loc.Key="Appearance" Style="{StaticResource SubtitleTextBlockStyle}" />
+                    <Border CornerRadius="12" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                            BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1">
+                        <StackPanel>
+                            <Grid Padding="16" ColumnSpacing="12">
+                                <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                                <StackPanel Spacing="3" VerticalAlignment="Center">
+                                    <TextBlock local:Loc.Key="Material" FontWeight="SemiBold" />
+                                    <TextBlock local:Loc.Key="MaterialDescription" Style="{StaticResource CaptionTextBlockStyle}"
+                                               Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" />
+                                </StackPanel>
+                                <ComboBox x:Name="MaterialCombo" Grid.Column="1" MinWidth="150" VerticalAlignment="Center" SelectionChanged="Appearance_SelectionChanged">
+                                    <ComboBoxItem Content="Mica" />
+                                    <ComboBoxItem Content="Mica Alt" />
+                                    <ComboBoxItem local:Loc.Key="Acrylic" />
+                                    <ComboBoxItem local:Loc.Key="Solid" />
+                                </ComboBox>
+                            </Grid>
+                            <Border Height="1" Background="{ThemeResource CardStrokeColorDefaultBrush}" />
+                            <Grid Padding="16" ColumnSpacing="12">
+                                <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                                <StackPanel Spacing="3" VerticalAlignment="Center">
+                                    <TextBlock local:Loc.Key="Tone" FontWeight="SemiBold" />
+                                    <TextBlock local:Loc.Key="ToneDescription" Style="{StaticResource CaptionTextBlockStyle}"
+                                               Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" />
+                                </StackPanel>
+                                <ComboBox x:Name="ToneCombo" Grid.Column="1" MinWidth="150" VerticalAlignment="Center" SelectionChanged="Appearance_SelectionChanged">
+                                    <ComboBoxItem local:Loc.Key="System" />
+                                    <ComboBoxItem local:Loc.Key="Light" />
+                                    <ComboBoxItem local:Loc.Key="Dark" />
+                                </ComboBox>
+                            </Grid>
+                            <Border Height="1" Background="{ThemeResource CardStrokeColorDefaultBrush}" />
+                            <Grid Padding="16" ColumnSpacing="12">
+                                <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                                <StackPanel Spacing="3" VerticalAlignment="Center">
+                                    <TextBlock local:Loc.Key="Language" FontWeight="SemiBold" />
+                                    <TextBlock local:Loc.Key="LanguageDescription" Style="{StaticResource CaptionTextBlockStyle}"
+                                               Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" />
+                                </StackPanel>
+                                <ComboBox x:Name="LanguageCombo" Grid.Column="1" MinWidth="150" VerticalAlignment="Center" SelectionChanged="Language_SelectionChanged">
+                                    <ComboBoxItem local:Loc.Key="System" />
+                                    <ComboBoxItem Content="简体中文" />
+                                    <ComboBoxItem Content="繁體中文" />
+                                    <ComboBoxItem Content="English" />
+                                </ComboBox>
+                            </Grid>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+                <StackPanel Grid.Row="5" Spacing="10">
+                    <InfoBar x:Name="MessageBar" IsOpen="False" IsClosable="True" Severity="Warning" />
+                    <Grid ColumnSpacing="12">
+                        <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                        <TextBlock local:Loc.Key="TrayHint" Style="{StaticResource CaptionTextBlockStyle}"
+                                   Foreground="{ThemeResource TextFillColorSecondaryBrush}" VerticalAlignment="Center" TextWrapping="Wrap" />
+                        <Button x:Name="ApplyButton" Grid.Column="1" local:Loc.Key="Apply" Style="{StaticResource AccentButtonStyle}" Click="Apply_Click" />
+                    </Grid>
+                </StackPanel>
+            </Grid>
+        </ScrollViewer>
+    </Grid>
+</Window>
