@@ -26,6 +26,7 @@ public sealed partial class MainWindow : Window
     private bool exiting;
     private bool cleaned;
     private bool appearanceReady;
+    private bool startupReady;
     private AppearancePreferences appearance = new();
 
     public MainWindow()
@@ -58,6 +59,19 @@ public sealed partial class MainWindow : Window
         LanguageCombo.SelectedIndex = (int)appearance.Language;
         ApplyAppearance();
         appearanceReady = true;
+        try
+        {
+            StartupToggle.IsOn = StartupRegistration.IsEnabled();
+        }
+        catch (Exception ex)
+        {
+            System.Diagnostics.Trace.WriteLine(ex);
+            SettingsMessageBar.Title = Strings.Get("StartupReadError");
+            SettingsMessageBar.Message = Strings.Get("StartupErrorDetail");
+            SettingsMessageBar.IsOpen = true;
+        }
+        startupReady = true;
+        MainNavigation.SelectedItem = PowerNavigationItem;
         Root.ActualThemeChanged += (_, _) => UpdateCaptionColors();
         Root.Loaded += (_, _) => UpdateCaptionColors();
         ResizeForDpi();
@@ -123,6 +137,33 @@ public sealed partial class MainWindow : Window
         SaveAppearance();
     }
 
+    private void Navigation_SelectionChanged(NavigationView sender, NavigationViewSelectionChangedEventArgs args)
+    {
+        bool showSettings = args.SelectedItemContainer?.Tag as string == "Settings";
+        ContentScroll.Visibility = showSettings ? Visibility.Collapsed : Visibility.Visible;
+        SettingsScroll.Visibility = showSettings ? Visibility.Visible : Visibility.Collapsed;
+    }
+
+    private void Startup_Toggled(object sender, RoutedEventArgs e)
+    {
+        if (!startupReady) return;
+        try
+        {
+            StartupRegistration.SetEnabled(StartupToggle.IsOn);
+            SettingsMessageBar.IsOpen = false;
+        }
+        catch (Exception ex)
+        {
+            System.Diagnostics.Trace.WriteLine(ex);
+            startupReady = false;
+            StartupToggle.IsOn = !StartupToggle.IsOn;
+            startupReady = true;
+            SettingsMessageBar.Title = Strings.Get("StartupSaveError");
+            SettingsMessageBar.Message = Strings.Get("StartupErrorDetail");
+            SettingsMessageBar.IsOpen = true;
+        }
+    }
+
     private void Language_SelectionChanged(object sender, SelectionChangedEventArgs e)
     {
         if (!appearanceReady || LanguageCombo.SelectedIndex < 0) return;
@@ -150,9 +191,9 @@ public sealed partial class MainWindow : Window
     {
         if (!appearance.Save())
         {
-            MessageBar.Title = Strings.Get("SaveError");
-            MessageBar.Message = Strings.Get("SaveErrorDetail");
-            MessageBar.IsOpen = true;
+            SettingsMessageBar.Title = Strings.Get("SaveError");
+            SettingsMessageBar.Message = Strings.Get("SaveErrorDetail");
+            SettingsMessageBar.IsOpen = true;
         }
     }
 
@@ -224,7 +265,9 @@ public sealed partial class MainWindow : Window
 
     private void ContentScroll_SizeChanged(object sender, SizeChangedEventArgs e)
     {
-        ContentGrid.Width = Math.Max(1, Math.Min(820, e.NewSize.Width - 56));
+        double width = Math.Max(1, Math.Min(820, e.NewSize.Width - 56));
+        PowerContent.Width = width;
+        SettingsContent.Width = width;
     }
 
     private void Post(Action action)

@@ -16,11 +16,24 @@
                 <TextBlock Text="Awake" Style="{StaticResource CaptionTextBlockStyle}" VerticalAlignment="Center" />
             </StackPanel>
         </Grid>
-        <ScrollViewer x:Name="ContentScroll" Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"
-                      HorizontalScrollMode="Disabled" HorizontalContentAlignment="Stretch" SizeChanged="ContentScroll_SizeChanged">
-            <Grid x:Name="ContentGrid" Width="400" HorizontalAlignment="Center" Margin="0,8,0,28" RowSpacing="18">
+        <NavigationView x:Name="MainNavigation" Grid.Row="1" IsBackButtonVisible="Collapsed" IsSettingsVisible="False"
+                        IsPaneToggleButtonVisible="False" OpenPaneLength="200"
+                        PaneDisplayMode="Left" CompactModeThresholdWidth="0" ExpandedModeThresholdWidth="0"
+                        SelectionChanged="Navigation_SelectionChanged">
+            <NavigationView.MenuItems>
+                <NavigationViewItem x:Name="PowerNavigationItem" Tag="Power" local:Loc.Key="PowerNavigation">
+                    <NavigationViewItem.Icon><FontIcon Glyph="&#xE80F;" /></NavigationViewItem.Icon>
+                </NavigationViewItem>
+                <NavigationViewItem x:Name="SettingsNavigationItem" Tag="Settings" local:Loc.Key="Settings">
+                    <NavigationViewItem.Icon><FontIcon Glyph="&#xE713;" /></NavigationViewItem.Icon>
+                </NavigationViewItem>
+            </NavigationView.MenuItems>
+            <NavigationView.Content>
+                <Grid>
+                    <ScrollViewer x:Name="ContentScroll" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"
+                                  HorizontalScrollMode="Disabled" HorizontalContentAlignment="Stretch" SizeChanged="ContentScroll_SizeChanged">
+                        <Grid x:Name="PowerContent" Width="400" HorizontalAlignment="Center" Margin="0,8,0,28" RowSpacing="18">
                 <Grid.RowDefinitions>
-                    <RowDefinition Height="Auto" />
                     <RowDefinition Height="Auto" />
                     <RowDefinition Height="Auto" />
                     <RowDefinition Height="Auto" />
@@ -124,57 +137,6 @@
                     </Grid>
                 </Border>
                 <StackPanel Grid.Row="4" Spacing="10">
-                    <TextBlock local:Loc.Key="Appearance" Style="{StaticResource SubtitleTextBlockStyle}" />
-                    <Border CornerRadius="12" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
-                            BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1">
-                        <StackPanel>
-                            <Grid Padding="16" ColumnSpacing="12">
-                                <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
-                                <StackPanel Spacing="3" VerticalAlignment="Center">
-                                    <TextBlock local:Loc.Key="Material" FontWeight="SemiBold" />
-                                    <TextBlock local:Loc.Key="MaterialDescription" Style="{StaticResource CaptionTextBlockStyle}"
-                                               Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" />
-                                </StackPanel>
-                                <ComboBox x:Name="MaterialCombo" Grid.Column="1" MinWidth="150" VerticalAlignment="Center" SelectionChanged="Appearance_SelectionChanged">
-                                    <ComboBoxItem Content="Mica" />
-                                    <ComboBoxItem Content="Mica Alt" />
-                                    <ComboBoxItem local:Loc.Key="Acrylic" />
-                                    <ComboBoxItem local:Loc.Key="Solid" />
-                                </ComboBox>
-                            </Grid>
-                            <Border Height="1" Background="{ThemeResource CardStrokeColorDefaultBrush}" />
-                            <Grid Padding="16" ColumnSpacing="12">
-                                <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
-                                <StackPanel Spacing="3" VerticalAlignment="Center">
-                                    <TextBlock local:Loc.Key="Tone" FontWeight="SemiBold" />
-                                    <TextBlock local:Loc.Key="ToneDescription" Style="{StaticResource CaptionTextBlockStyle}"
-                                               Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" />
-                                </StackPanel>
-                                <ComboBox x:Name="ToneCombo" Grid.Column="1" MinWidth="150" VerticalAlignment="Center" SelectionChanged="Appearance_SelectionChanged">
-                                    <ComboBoxItem local:Loc.Key="System" />
-                                    <ComboBoxItem local:Loc.Key="Light" />
-                                    <ComboBoxItem local:Loc.Key="Dark" />
-                                </ComboBox>
-                            </Grid>
-                            <Border Height="1" Background="{ThemeResource CardStrokeColorDefaultBrush}" />
-                            <Grid Padding="16" ColumnSpacing="12">
-                                <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
-                                <StackPanel Spacing="3" VerticalAlignment="Center">
-                                    <TextBlock local:Loc.Key="Language" FontWeight="SemiBold" />
-                                    <TextBlock local:Loc.Key="LanguageDescription" Style="{StaticResource CaptionTextBlockStyle}"
-                                               Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" />
-                                </StackPanel>
-                                <ComboBox x:Name="LanguageCombo" Grid.Column="1" MinWidth="150" VerticalAlignment="Center" SelectionChanged="Language_SelectionChanged">
-                                    <ComboBoxItem local:Loc.Key="System" />
-                                    <ComboBoxItem Content="简体中文" />
-                                    <ComboBoxItem Content="繁體中文" />
-                                    <ComboBoxItem Content="English" />
-                                </ComboBox>
-                            </Grid>
-                        </StackPanel>
-                    </Border>
-                </StackPanel>
-                <StackPanel Grid.Row="5" Spacing="10">
                     <InfoBar x:Name="MessageBar" IsOpen="False" IsClosable="True" Severity="Warning" />
                     <Grid ColumnSpacing="12">
                         <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
@@ -183,7 +145,93 @@
                         <Button x:Name="ApplyButton" Grid.Column="1" local:Loc.Key="Apply" Style="{StaticResource AccentButtonStyle}" Click="Apply_Click" />
                     </Grid>
                 </StackPanel>
-            </Grid>
-        </ScrollViewer>
+                        </Grid>
+                    </ScrollViewer>
+                    <ScrollViewer x:Name="SettingsScroll" Visibility="Collapsed" VerticalScrollBarVisibility="Auto"
+                                  HorizontalScrollBarVisibility="Disabled" HorizontalScrollMode="Disabled"
+                                  HorizontalContentAlignment="Stretch" SizeChanged="ContentScroll_SizeChanged">
+                        <Grid x:Name="SettingsContent" Width="400" HorizontalAlignment="Center" Margin="0,8,0,28" RowSpacing="18">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
+                            <StackPanel Spacing="3">
+                                <TextBlock local:Loc.Key="Settings" Style="{StaticResource TitleLargeTextBlockStyle}" />
+                                <TextBlock local:Loc.Key="SettingsDescription" Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" />
+                            </StackPanel>
+                            <StackPanel Grid.Row="1" Spacing="10">
+                                <TextBlock local:Loc.Key="Startup" Style="{StaticResource SubtitleTextBlockStyle}" />
+                                <Border CornerRadius="12" Padding="16" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                                        BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1">
+                                    <Grid ColumnSpacing="12">
+                                        <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                                        <StackPanel Spacing="3" VerticalAlignment="Center">
+                                            <TextBlock local:Loc.Key="StartupEnabled" FontWeight="SemiBold" />
+                                            <TextBlock local:Loc.Key="StartupDescription" Style="{StaticResource CaptionTextBlockStyle}"
+                                                       Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" />
+                                        </StackPanel>
+                                        <ToggleSwitch x:Name="StartupToggle" Grid.Column="1" MinWidth="0" OnContent="" OffContent=""
+                                                      Toggled="Startup_Toggled" />
+                                    </Grid>
+                                </Border>
+                            </StackPanel>
+                            <StackPanel Grid.Row="2" Spacing="10">
+                                <TextBlock local:Loc.Key="Appearance" Style="{StaticResource SubtitleTextBlockStyle}" />
+                                <Border CornerRadius="12" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                                        BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1">
+                                    <StackPanel>
+                                        <Grid Padding="16" ColumnSpacing="12">
+                                            <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                                            <StackPanel Spacing="3" VerticalAlignment="Center">
+                                                <TextBlock local:Loc.Key="Material" FontWeight="SemiBold" />
+                                                <TextBlock local:Loc.Key="MaterialDescription" Style="{StaticResource CaptionTextBlockStyle}"
+                                                           Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" />
+                                            </StackPanel>
+                                            <ComboBox x:Name="MaterialCombo" Grid.Column="1" MinWidth="150" VerticalAlignment="Center" SelectionChanged="Appearance_SelectionChanged">
+                                                <ComboBoxItem Content="Mica" />
+                                                <ComboBoxItem Content="Mica Alt" />
+                                                <ComboBoxItem local:Loc.Key="Acrylic" />
+                                                <ComboBoxItem local:Loc.Key="Solid" />
+                                            </ComboBox>
+                                        </Grid>
+                                        <Border Height="1" Background="{ThemeResource CardStrokeColorDefaultBrush}" />
+                                        <Grid Padding="16" ColumnSpacing="12">
+                                            <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                                            <StackPanel Spacing="3" VerticalAlignment="Center">
+                                                <TextBlock local:Loc.Key="Tone" FontWeight="SemiBold" />
+                                                <TextBlock local:Loc.Key="ToneDescription" Style="{StaticResource CaptionTextBlockStyle}"
+                                                           Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" />
+                                            </StackPanel>
+                                            <ComboBox x:Name="ToneCombo" Grid.Column="1" MinWidth="150" VerticalAlignment="Center" SelectionChanged="Appearance_SelectionChanged">
+                                                <ComboBoxItem local:Loc.Key="System" />
+                                                <ComboBoxItem local:Loc.Key="Light" />
+                                                <ComboBoxItem local:Loc.Key="Dark" />
+                                            </ComboBox>
+                                        </Grid>
+                                        <Border Height="1" Background="{ThemeResource CardStrokeColorDefaultBrush}" />
+                                        <Grid Padding="16" ColumnSpacing="12">
+                                            <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                                            <StackPanel Spacing="3" VerticalAlignment="Center">
+                                                <TextBlock local:Loc.Key="Language" FontWeight="SemiBold" />
+                                                <TextBlock local:Loc.Key="LanguageDescription" Style="{StaticResource CaptionTextBlockStyle}"
+                                                           Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" />
+                                            </StackPanel>
+                                            <ComboBox x:Name="LanguageCombo" Grid.Column="1" MinWidth="150" VerticalAlignment="Center" SelectionChanged="Language_SelectionChanged">
+                                                <ComboBoxItem local:Loc.Key="System" />
+                                                <ComboBoxItem Content="简体中文" />
+                                                <ComboBoxItem Content="繁體中文" />
+                                                <ComboBoxItem Content="English" />
+                                            </ComboBox>
+                                        </Grid>
+                                    </StackPanel>
+                                </Border>
+                                <InfoBar x:Name="SettingsMessageBar" IsOpen="False" IsClosable="True" Severity="Warning" />
+                            </StackPanel>
+                        </Grid>
+                    </ScrollViewer>
+                </Grid>
+            </NavigationView.Content>
+        </NavigationView>
     </Grid>
 </Window>
