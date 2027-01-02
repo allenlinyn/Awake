@@ -40,7 +40,7 @@ internal static class Strings
         ["Appearance"] = ("Appearance", "外观", "外觀"),
         ["Startup"] = ("Startup", "开机启动", "開機啟動"),
         ["StartupEnabled"] = ("Start Awake when I sign in", "登录 Windows 时启动 Awake", "登入 Windows 時啟動 Awake"),
-        ["StartupDescription"] = ("Starts Awake automatically for this Windows user.", "登录此 Windows 账户时自动启动 Awake。", "登入此 Windows 帳戶時自動啟動 Awake。"),
+        ["StartupDescription"] = ("Starts Awake in the system tray for this Windows user.", "登录此 Windows 账户时在系统托盘中启动 Awake。", "登入此 Windows 帳戶時在系統匣中啟動 Awake。"),
         ["Material"] = ("Background material", "背景材质", "背景材質"),
         ["MaterialDescription"] = ("Choose the window background effect", "选择窗口背景的视觉效果", "選擇視窗背景的視覺效果"),
         ["Acrylic"] = ("Acrylic (translucent)", "亚克力（半透明）", "壓克力（半透明）"),

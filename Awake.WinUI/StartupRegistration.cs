@@ -5,6 +5,7 @@ namespace Awake.Modern;
 internal static class StartupRegistration
 {
     private const string RunKeyPath = @"Software\Microsoft\Windows\CurrentVersion\Run";
+    internal const string StartupArgument = "--startup";
 #if DEBUG
     private const string EntryName = "Awake.Debug";
 #else
@@ -24,7 +25,7 @@ internal static class StartupRegistration
             string executable = Environment.ProcessPath ?? throw new InvalidOperationException("The executable path is unavailable.");
             using var key = Registry.CurrentUser.CreateSubKey(RunKeyPath, writable: true)
                 ?? throw new InvalidOperationException("The startup registry key could not be opened.");
-            key.SetValue(EntryName, $"\"{executable}\"", RegistryValueKind.String);
+            key.SetValue(EntryName, $"\"{executable}\" {StartupArgument}", RegistryValueKind.String);
             return;
         }
 

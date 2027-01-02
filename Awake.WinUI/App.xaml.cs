@@ -38,7 +38,10 @@ public partial class App : Application
             return;
         }
         window = new MainWindow();
-        window.Activate();
+        bool startInTray = string.Equals(args.Arguments, StartupRegistration.StartupArgument, StringComparison.OrdinalIgnoreCase) ||
+            Array.Exists(Environment.GetCommandLineArgs(), argument =>
+                string.Equals(argument, StartupRegistration.StartupArgument, StringComparison.OrdinalIgnoreCase));
+        if (!startInTray) window.Activate();
         activationWait = ThreadPool.RegisterWaitForSingleObject(activation, (_, _) =>
             window.DispatcherQueue.TryEnqueue(window.ShowWindow), null, Timeout.Infinite, false);
     }

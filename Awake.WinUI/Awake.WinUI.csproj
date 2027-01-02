@@ -6,7 +6,7 @@
     <RootNamespace>Awake.Modern</RootNamespace>
     <AssemblyName>Awake.Modern</AssemblyName>
     <ApplicationIcon>Assets\Awake.ico</ApplicationIcon>
-    <Version>1.0.3</Version>
+    <Version>1.0.4</Version>
     <Product>Awake</Product>
     <Description>Windows keep-awake utility with a WinUI 3 interface.</Description>
     <Platforms>x64</Platforms>
